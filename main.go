@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"net/http"
 
+	"com.example/rest_api/models"
 	"github.com/gin-gonic/gin"
 )
 
@@ -22,5 +23,6 @@ func main() {
 }
 
 func getEvents(ctx *gin.Context) {
-	ctx.JSON(http.StatusOK, gin.H{"message": "Hello!"})
+	events := models.GetAllEvents()
+	ctx.JSON(http.StatusOK, events)
 }
